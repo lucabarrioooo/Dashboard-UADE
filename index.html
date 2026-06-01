@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9ebf3">
+<title>Cronograma · UADE 2026 · 1C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e9ebf3; --bg-elev: rgba(255,255,255,0.62); --bg-elev-2: rgba(255,255,255,0.78); --bg-subtle: rgba(120,125,160,0.10);
+    --ink: #1b1b27; --ink-soft: rgba(27,27,39,0.64); --ink-faint: rgba(27,27,39,0.42);
+    --line: rgba(120,125,160,0.22); --line-strong: rgba(120,125,160,0.40);
+    --glass-hi: inset 0 1px 0 rgba(255,255,255,0.85);
+    --accent: linear-gradient(120deg,#6c5cff,#14b8a6 55%,#ec4899);
+    --c-parcial-bg: rgba(224,162,0,0.16);  --c-parcial-ink: #8a6a00; --c-parcial-dot: #e0a200;
+    --c-final-bg: rgba(226,75,75,0.15);    --c-final-ink: #a3231f;   --c-final-dot: #e23b3b;
+    --c-extra-bg: rgba(22,163,123,0.16);   --c-extra-ink: #0c6e52;   --c-extra-dot: #16a37b;
+    --c-entrega-bg: rgba(214,65,143,0.15); --c-entrega-ink: #9c2e6a; --c-entrega-dot: #d6418f;
+    --c-recu-bg: rgba(224,123,39,0.16);    --c-recu-ink: #9a4f0b;    --c-recu-dot: #e07b27;
+    --c-clase-bg: rgba(74,127,224,0.13);   --c-clase-ink: #2f5bb0;   --c-clase-dot: #4a7fe0;
+    --done: #b3b4c2;
+    --urgent-bg: rgba(224,123,39,0.16); --urgent-ink: #9a4f0b;
+    --shadow-sm: 0 6px 18px -10px rgba(40,44,90,0.22), var(--glass-hi);
+    --shadow-md: 0 16px 38px -18px rgba(40,44,90,0.30), var(--glass-hi);
+    --shadow-lg: 0 28px 60px -22px rgba(40,44,90,0.38), var(--glass-hi);
+    --radius-sm: 12px; --radius: 18px; --radius-lg: 24px;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Inter Tight', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --blur: blur(20px) saturate(150%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  body { min-height: 100vh; padding: 40px 32px 80px; max-width: 1280px; margin: 0 auto; position: relative; overflow-x: hidden; }
+
+  /* aurora background */
+  .aurora { position: fixed; inset: -25% -12% -12% -12%; z-index: -2; filter: blur(64px) saturate(120%); pointer-events: none; }
+  .aurora b { position: absolute; border-radius: 50%; opacity: 0.55; animation: drift 24s ease-in-out infinite alternate; }
+  .aurora .b1 { width: 46vw; height: 46vw; left: -6vw; top: -10vw; background: #b9b3ff; }
+  .aurora .b2 { width: 42vw; height: 42vw; right: -8vw; top: 0; background: #9fe9dd; animation-delay: -6s; }
+  .aurora .b3 { width: 40vw; height: 40vw; left: 22vw; bottom: -16vw; background: #ffc0dd; animation-delay: -12s; }
+  .aurora .b4 { width: 30vw; height: 30vw; right: 12vw; bottom: -8vw; background: #c5b6ff; animation-delay: -3s; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(4vw,3vw) scale(1.12); } }
+  .grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  ::selection { background: rgba(108,92,255,0.22); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 100px; border: 2px solid transparent; background-clip: padding-box; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; gap: 24px; flex-wrap: wrap; animation: fadeDown 0.6s var(--ease) backwards; }
+  .title-block h1 { font-family: var(--font-display); font-weight: 380; font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.025em; line-height: 1; font-variation-settings: "opsz" 144; }
+  .title-block h1 em { font-style: italic; font-weight: 300; background: var(--accent); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .title-block .subtitle { margin-top: 10px; color: var(--ink-faint); font-size: 13px; font-family: var(--font-mono); }
+  .today-badge { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--glass-brd, rgba(255,255,255,0.6)); border-radius: var(--radius); padding: 13px 20px; text-align: right; box-shadow: var(--shadow-sm); }
+  .today-badge .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); font-weight: 600; }
+  .today-badge .date { font-family: var(--font-display); font-size: 22px; font-weight: 500; margin-top: 2px; letter-spacing: -0.01em; }
+
+  .view-switch { display: inline-flex; gap: 4px; background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); padding: 5px; border-radius: 100px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.6); box-shadow: var(--shadow-sm); }
+  .view-switch button { border: none; background: transparent; padding: 9px 22px; border-radius: 100px; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--ink-soft); cursor: pointer; transition: color .25s, background .35s var(--ease); display: flex; align-items: center; gap: 8px; }
+  .view-switch button:hover { color: var(--ink); }
+  .view-switch button.active { background: var(--accent); color: #fff; box-shadow: 0 8px 20px -8px rgba(108,92,255,0.6); }
+
+  .subject-tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--line); overflow-x: auto; padding-bottom: 1px; scrollbar-width: thin; }
+  .subject-tab { border: none; background: none; padding: 12px 18px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--ink-faint); cursor: pointer; border-bottom: 2px solid transparent; transition: color .2s, border-color .3s var(--ease); white-space: nowrap; display: flex; align-items: center; gap: 8px; margin-bottom: -1px; }
+  .subject-tab:hover { color: var(--ink-soft); }
+  .subject-tab.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+  .subject-tab .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px currentColor; }
+  .subject-tab .count-pill { font-family: var(--font-mono); font-size: 10px; background: var(--bg-subtle); padding: 2px 7px; border-radius: 100px; color: var(--ink-faint); transition: all .25s; }
+  .subject-tab.active .count-pill { background: var(--ink); color: #fff; }
+
+  .hero { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); border: 1px solid rgba(255,255,255,0.6); border-radius: var(--radius-lg); padding: 34px 38px; margin-bottom: 22px; position: relative; overflow: hidden; box-shadow: var(--shadow-md); animation: fadeUp 0.6s var(--ease) backwards; }
+  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; position: relative; }
+  .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-faint); margin-bottom: 12px; font-weight: 700; }
+  .hero-event { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; font-weight: 400; letter-spacing: -0.015em; }
+  .hero-event .type-chip { display: inline-block; font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 11px; border-radius: 100px; margin-right: 12px; vertical-align: 5px; }
+  .hero-meta { margin-top: 14px; color: var(--ink-soft); font-size: 14px; display: flex; gap: 22px; flex-wrap: wrap; }
+  .hero-meta span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin-right: 10px; vertical-align: 3px; opacity: 0.45; }
+  .hero-meta span:first-child::before { display: none; }
+  .countdown { text-align: right; }
+  .countdown-number { font-family: var(--font-display); font-size: clamp(70px, 12vw, 116px); line-height: 0.9; font-weight: 300; letter-spacing: -0.04em; font-variation-settings: "opsz" 144; background: var(--accent); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .countdown-label { margin-top: 4px; font-size: 14px; color: var(--ink-faint); letter-spacing: 0.05em; }
+  .countdown.urgent .countdown-number { background: linear-gradient(120deg,#f59e0b,#ef4444); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .countdown.past .countdown-number { background: none; -webkit-text-fill-color: var(--done); color: var(--done); }
+
+  .cursada { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgba(255,255,255,0.6); border-radius: var(--radius-lg); padding: 26px 30px; margin-bottom: 22px; box-shadow: var(--shadow-md); animation: fadeUp 0.6s var(--ease) 0.05s backwards; }
+  .cursada-top { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+  .ring-wrap { position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+  .ring-wrap svg { transform: rotate(-90deg); filter: drop-shadow(0 0 8px rgba(20,184,166,0.3)); }
+  .ring-bg { fill: none; stroke: rgba(120,125,160,0.18); stroke-width: 11; }
+  .ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 1.4s var(--ease); }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-pct { font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+  .ring-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin-top: 3px; }
+  .cursada-info { flex: 1; min-width: 240px; }
+  .cursada-info h3 { font-family: var(--font-display); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .cursada-info .crange { font-size: 13px; color: var(--ink-faint); margin-bottom: 16px; }
+  .cursada-nums { display: flex; gap: 26px; flex-wrap: wrap; }
+  .cursada-nums .cn b { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+  .cursada-nums .cn span { font-size: 12px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cn.elapsed b { color: var(--c-extra-dot); }
+  .cn.left b { color: var(--c-clase-dot); }
+  .cn.classes b { color: var(--ink); }
+  .day-strip { margin-top: 22px; display: flex; gap: 2px; align-items: flex-end; height: 30px; }
+  .day-tick { flex: 1; min-width: 1px; height: 100%; border-radius: 2px; background: rgba(120,125,160,0.18); transition: background .4s var(--ease), transform .4s var(--ease); transform-origin: bottom; }
+  .day-tick.elapsed { background: linear-gradient(180deg, #2fd0a8, #16a37b); }
+  .day-tick.today { background: linear-gradient(180deg, #ffb04d, #e07b27); box-shadow: 0 0 10px rgba(224,123,39,0.5); transform: scaleY(1.18); }
+  .day-strip-legend { margin-top: 9px; display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); font-family: var(--font-mono); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .stat { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgba(255,255,255,0.6); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s; animation: fadeUp .5s var(--ease) backwards; }
+  .stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .stat .num { font-family: var(--font-display); font-size: 38px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
+  .stat .lbl { margin-top: 6px; font-size: 13px; color: var(--ink-faint); }
+  .stat.progress-stat { grid-column: span 2; }
+  @media (max-width: 600px) { .stat.progress-stat { grid-column: span 1; } }
+  .progress-bar { margin-top: 12px; height: 7px; background: rgba(120,125,160,0.18); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 100px; transition: width 1.1s var(--ease); }
+
+  .subject-header { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgba(255,255,255,0.6); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; box-shadow: var(--shadow-md); position: relative; overflow: hidden; animation: fadeUp .5s var(--ease) backwards; }
+  .subject-header::after { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background: var(--subj-accent, #888); box-shadow: 0 0 24px var(--subj-accent, #888); }
+  .subject-header h2 { font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .subject-header .subj-desc { margin-top: 6px; color: var(--ink-faint); font-size: 14px; }
+  .subject-header .subj-stats { display: flex; gap: 20px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+  .subject-header .subj-stats b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 2px; }
+
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; align-items: center; }
+  .filters { display: flex; gap: 5px; background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); padding: 5px; border-radius: 100px; flex-wrap: wrap; border: 1px solid rgba(255,255,255,0.6); box-shadow: var(--shadow-sm); }
+  .chip { border: none; background: transparent; padding: 8px 15px; border-radius: 100px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--ink-soft); cursor: pointer; transition: background .3s var(--ease), color .2s; white-space: nowrap; }
+  .chip:hover { color: var(--ink); background: rgba(120,125,160,0.10); }
+  .chip.active { background: var(--ink); color: #fff; }
+  .toggle-classes { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(255,255,255,0.6); background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); padding: 9px 16px 9px 13px; border-radius: 100px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--ink-soft); cursor: pointer; transition: all .25s var(--ease); white-space: nowrap; box-shadow: var(--shadow-sm); }
+  .toggle-classes:hover { color: var(--ink); }
+  .toggle-classes .tc-track { width: 34px; height: 19px; border-radius: 100px; background: rgba(120,125,160,0.22); border: 1px solid var(--line-strong); position: relative; transition: background .3s var(--ease), border-color .3s; flex-shrink: 0; }
+  .toggle-classes .tc-track::after { content: ""; position: absolute; top: 1px; left: 1px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform .3s var(--ease), background .3s; }
+  .toggle-classes.on { color: var(--ink); border-color: var(--c-clase-dot); }
+  .toggle-classes.on .tc-track { background: var(--c-clase-bg); border-color: var(--c-clase-dot); }
+  .toggle-classes.on .tc-track::after { transform: translateX(15px); background: var(--c-clase-dot); }
+  .search { flex: 1; min-width: 200px; max-width: 280px; position: relative; }
+  .search input { width: 100%; padding: 10px 14px 10px 38px; border: 1px solid rgba(255,255,255,0.6); border-radius: 100px; font-family: var(--font-sans); font-size: 14px; background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; box-shadow: var(--shadow-sm); }
+  .search input:focus { border-color: var(--c-clase-dot); box-shadow: 0 0 0 3px rgba(74,127,224,0.18); }
+  .search input::placeholder { color: var(--ink-faint); }
+  .search::before { content: "⌕"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); font-size: 16px; pointer-events: none; }
+  .search kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; background: var(--bg-subtle); border: 1px solid var(--line); border-radius: 4px; color: var(--ink-faint); }
+
+  .timeline-wrap { position: relative; }
+  .timeline-axis { position: absolute; left: 68px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, var(--line) 6%, var(--line) 94%, transparent); }
+  .month-group { margin-bottom: 32px; }
+  .month-label { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 28px; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 16px; margin-left: 92px; position: relative; }
+  .month-label::before { content: ""; position: absolute; left: -32px; top: 50%; width: 16px; height: 1px; background: var(--line-strong); }
+  .month-label .count { font-family: var(--font-sans); font-style: normal; font-size: 12px; font-weight: 500; color: var(--ink-faint); letter-spacing: 0.04em; margin-left: 12px; vertical-align: 6px; }
+
+  .event { display: grid; grid-template-columns: 68px 1fr; gap: 24px; padding: 12px 0; position: relative; animation: fadeUp 0.5s var(--ease) backwards; }
+  .event .date-col { text-align: right; padding-top: 18px; }
+  .event .date-num { font-family: var(--font-display); font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+  .event .date-day { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); margin-top: 4px; font-weight: 500; }
+  .event .card { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgba(255,255,255,0.6); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow-sm); position: relative; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; }
+  .event .card::before { content: ""; position: absolute; left: -24px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 2px solid currentColor; z-index: 1; box-shadow: 0 0 10px currentColor; }
+  .event:hover .card { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .event .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 8px; }
+  .event .title { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; flex: 1; }
+  .event .subject { font-size: 13px; color: var(--ink-faint); margin-top: 2px; font-weight: 400; }
+  .event .countdown-pill { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 100px; white-space: nowrap; background: var(--bg-subtle); color: var(--ink-soft); letter-spacing: 0.02em; }
+  .event .countdown-pill.urgent { background: var(--urgent-bg); color: var(--urgent-ink); }
+  .event .countdown-pill.today { background: var(--ink); color: #fff; animation: pulse 2s ease-in-out infinite; }
+  .event .countdown-pill.past { background: transparent; color: var(--ink-faint); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  .event .meta { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .event .type-chip { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+  .event .location { font-size: 12px; color: var(--ink-faint); display: flex; align-items: center; gap: 6px; }
+  .event .time { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+  .event[data-cat="PARCIAL"] .card::before { color: var(--c-parcial-dot); }
+  .event[data-cat="PARCIAL"] .type-chip { background: var(--c-parcial-bg); color: var(--c-parcial-ink); }
+  .event[data-cat="FINAL"] .card::before { color: var(--c-final-dot); }
+  .event[data-cat="FINAL"] .type-chip { background: var(--c-final-bg); color: var(--c-final-ink); }
+  .event[data-cat="EXTRA"] .card::before { color: var(--c-extra-dot); }
+  .event[data-cat="EXTRA"] .type-chip { background: var(--c-extra-bg); color: var(--c-extra-ink); }
+  .event[data-cat="ENTREGA"] .card::before { color: var(--c-entrega-dot); }
+  .event[data-cat="ENTREGA"] .type-chip { background: var(--c-entrega-bg); color: var(--c-entrega-ink); }
+  .event[data-cat="RECU"] .card::before { color: var(--c-recu-dot); }
+  .event[data-cat="RECU"] .type-chip { background: var(--c-recu-bg); color: var(--c-recu-ink); }
+  .event[data-cat="CLASE"] .card::before { color: var(--c-clase-dot); }
+  .event[data-cat="CLASE"] .type-chip { background: var(--c-clase-bg); color: var(--c-clase-ink); }
+  .event[data-cat="CLASE"] .card { background: rgba(255,255,255,0.45); }
+  .event.done .card { opacity: 0.5; }
+  .event.done .title, .event.done .subject { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: var(--ink-faint); }
+  .event.past:not(.done) .card { opacity: 0.62; }
+  .check-btn { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: rgba(255,255,255,0.7); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; color: transparent; font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .check-btn:hover { border-color: var(--ink-soft); transform: scale(1.08); }
+  .event.done .check-btn { background: var(--done); border-color: var(--done); color: #fff; }
+  .event[data-cat="ENTREGA"].done .check-btn { background: var(--c-entrega-dot); border-color: var(--c-entrega-dot); }
+  .event[data-cat="PARCIAL"].done .check-btn { background: var(--c-parcial-dot); border-color: var(--c-parcial-dot); }
+  .event[data-cat="FINAL"].done .check-btn { background: var(--c-final-dot); border-color: var(--c-final-dot); }
+
+  .cal-wrap { animation: fadeUp .5s var(--ease) backwards; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 16px; flex-wrap: wrap; }
+  .cal-title { font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.01em; text-transform: capitalize; }
+  .cal-nav { display: flex; gap: 8px; align-items: center; }
+  .cal-nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.6); background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink-soft); cursor: pointer; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; transition: all .2s; box-shadow: var(--shadow-sm); }
+  .cal-nav button:hover { color: var(--ink); transform: translateY(-1px); }
+  .cal-nav .today-btn { width: auto; padding: 0 16px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .cal-dow { text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); font-weight: 700; padding-bottom: 6px; }
+  .cal-cell { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgba(255,255,255,0.55); border-radius: 14px; min-height: 124px; padding: 9px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s, border-color .2s; animation: cellPop .4s var(--ease) backwards; box-shadow: var(--shadow-sm); }
+  .cal-cell:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .cal-cell.outside { opacity: 0.4; }
+  .cal-cell.today { border-color: var(--c-clase-dot); box-shadow: 0 0 0 1.5px var(--c-clase-dot), var(--shadow-md); }
+  .cal-cell.has-sel { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink), var(--shadow-md); }
+  .cal-date { font-family: var(--font-mono); font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+  .cal-cell.today .cal-date { color: var(--c-clase-dot); }
+  .cal-evs { display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+  .cal-ev { font-size: 11px; line-height: 1.25; padding: 3px 7px; border-radius: 7px; font-weight: 600; border-left: 3px solid; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cal-ev.PARCIAL { background: var(--c-parcial-bg); color: var(--c-parcial-ink); border-color: var(--c-parcial-dot); }
+  .cal-ev.FINAL { background: var(--c-final-bg); color: var(--c-final-ink); border-color: var(--c-final-dot); }
+  .cal-ev.ENTREGA { background: var(--c-entrega-bg); color: var(--c-entrega-ink); border-color: var(--c-entrega-dot); }
+  .cal-ev.EXTRA { background: var(--c-extra-bg); color: var(--c-extra-ink); border-color: var(--c-extra-dot); }
+  .cal-ev.RECU { background: var(--c-recu-bg); color: var(--c-recu-ink); border-color: var(--c-recu-dot); }
+  .cal-ev.CLASE { background: var(--c-clase-bg); color: var(--c-clase-ink); border-color: var(--c-clase-dot); }
+  .cal-ev.done { opacity: 0.45; text-decoration: line-through; }
+  .cal-more { font-size: 10.5px; color: var(--ink-faint); font-weight: 600; padding-left: 7px; }
+  .cal-dot-row { display: flex; gap: 3px; flex-wrap: wrap; padding-left: 2px; }
+  .cal-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .cal-dot.PARCIAL { background: var(--c-parcial-dot); } .cal-dot.FINAL { background: var(--c-final-dot); }
+  .cal-dot.ENTREGA { background: var(--c-entrega-dot); } .cal-dot.EXTRA { background: var(--c-extra-dot); }
+  .cal-dot.RECU { background: var(--c-recu-dot); } .cal-dot.CLASE { background: var(--c-clase-dot); }
+
+  .cal-detail { margin-top: 22px; background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgba(255,255,255,0.6); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-md); animation: fadeUp .35s var(--ease); }
+  .cal-detail h4 { font-family: var(--font-display); font-size: 19px; font-weight: 500; margin-bottom: 14px; text-transform: capitalize; }
+  .cal-detail .cd-ev { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .cal-detail .cd-ev:first-of-type { border-top: none; }
+  .cal-detail .cd-time { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); width: 56px; flex-shrink: 0; }
+  .cal-detail .cd-body { flex: 1; }
+  .cal-detail .cd-title { font-size: 14px; font-weight: 600; }
+  .cal-detail .cd-sub { font-size: 12px; color: var(--ink-faint); }
+  .cal-detail .cd-chip { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 100px; }
+  .cal-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .cal-legend span { font-size: 12px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 7px; }
+  .cal-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .empty { text-align: center; padding: 60px 20px; color: var(--ink-faint); font-family: var(--font-display); font-style: italic; font-size: 20px; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; color: var(--ink-faint); font-size: 12px; flex-wrap: wrap; gap: 12px; }
+  footer button { background: var(--bg-elev); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgba(255,255,255,0.6); padding: 7px 13px; border-radius: 100px; font-family: var(--font-sans); font-size: 12px; color: var(--ink-soft); cursor: pointer; transition: all 0.2s; }
+  footer button:hover { color: var(--ink); }
+
+  @media (max-width: 680px) {
+    body { padding: 24px 14px 60px; }
+    .hero { padding: 24px 20px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 16px; }
+    .countdown { text-align: left; }
+    .event { grid-template-columns: 50px 1fr; gap: 14px; }
+    .timeline-axis { left: 50px; }
+    .event .card::before { left: -18px; }
+    .month-label { margin-left: 64px; }
+    .month-label::before { left: -18px; width: 10px; }
+    .event .date-num { font-size: 20px; }
+    .event .card-header { flex-direction: column; gap: 8px; }
+    .cal-grid { gap: 5px; }
+    .cal-cell { min-height: 84px; padding: 6px; border-radius: 11px; }
+    .cal-ev { font-size: 10px; -webkit-line-clamp: 1; padding: 2px 5px; }
+    .cal-more { font-size: 9.5px; }
+  }
+  .cal-dot-row { display: none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes cellPop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--ink); color: #fff; padding: 11px 20px; border-radius: 100px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; transition: all 0.35s var(--ease); pointer-events: none; z-index: 100; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+</style>
+</head>
+<body>
+<div class="aurora"><b class="b1"></b><b class="b2"></b><b class="b3"></b><b class="b4"></b></div>
+<div class="grain"></div>
+
+<header>
+  <div class="title-block">
+    <h1>Cronograma <em>académico</em></h1>
+    <div class="subtitle">UADE · Primer Cuatrimestre 2026 · 5 materias</div>
+  </div>
+  <div class="today-badge">
+    <div class="label">Hoy</div>
+    <div class="date" id="todayDate">—</div>
+  </div>
+</header>
+
+<div class="view-switch" id="viewSwitch">
+  <button data-main="timeline" class="active">◷ Línea de tiempo</button>
+  <button data-main="calendar">▦ Calendario</button>
+</div>
+
+<div class="subject-tabs" id="subjectTabs"></div>
+
+<div id="subjectHeader" style="display:none"></div>
+
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-label" id="heroLabel">Próximo evento</div>
+      <div class="hero-event" id="heroEvent">—</div>
+      <div class="hero-meta" id="heroMeta"></div>
+    </div>
+    <div class="countdown" id="heroCountdown">
+      <div class="countdown-number" id="heroDays">—</div>
+      <div class="countdown-label" id="heroDaysLabel">días</div>
+    </div>
+  </div>
+</section>
+
+<section class="cursada" id="cursadaCard">
+  <div class="cursada-top">
+    <div class="ring-wrap">
+      <svg width="132" height="132" viewBox="0 0 132 132">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34d99c"/>
+            <stop offset="55%" stop-color="#6aa3ff"/>
+            <stop offset="100%" stop-color="#ff6fb5"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="66" cy="66" r="58"/>
+        <circle class="ring-fg" id="ringFg" cx="66" cy="66" r="58"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-pct" id="cursadaPct">0%</div>
+        <div class="ring-sub">cursada</div>
+      </div>
+    </div>
+    <div class="cursada-info">
+      <h3>Progreso de cursada</h3>
+      <div class="crange" id="cursadaRange">—</div>
+      <div class="cursada-nums">
+        <div class="cn elapsed"><b id="cnElapsed">—</b><span>días cursados</span></div>
+        <div class="cn left"><b id="cnLeft">—</b><span>días restantes</span></div>
+        <div class="cn classes"><b id="cnClasses">—</b><span>clases por dar</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="day-strip" id="dayStrip"></div>
+  <div class="day-strip-legend">
+    <span id="dayStripStart">—</span>
+    <span id="dayStripEnd">—</span>
+  </div>
+</section>
+
+<section class="stats" id="statsGlobal">
+  <div class="stat">
+    <div class="num" id="statRemaining">—</div>
+    <div class="lbl">Eventos clave restantes</div>
+  </div>
+  <div class="stat">
+    <div class="num" id="statEntregas">—</div>
+    <div class="lbl">Entregas pendientes</div>
+  </div>
+  <div class="stat">
+    <div class="num" id="statParciales">—</div>
+    <div class="lbl">Parciales próximos</div>
+  </div>
+  <div class="stat progress-stat">
+    <div class="num"><span id="progressPct">0</span>% <span style="font-size:14px;color:var(--ink-faint);font-family:var(--font-sans);font-weight:400">del cuatrimestre</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="lbl" style="margin-top:10px"><span id="progressDetail">—</span></div>
+  </div>
+</section>
+
+<section class="controls" id="controls">
+  <div class="filters" id="catFilters">
+    <button class="chip active" data-filter="ALL">Todos</button>
+    <button class="chip" data-filter="CLASE">🔵 Clases</button>
+    <button class="chip" data-filter="PARCIAL">🟡 Parciales</button>
+    <button class="chip" data-filter="FINAL">🔴 Finales</button>
+    <button class="chip" data-filter="ENTREGA">💗 Entregas</button>
+    <button class="chip" data-filter="EXTRA">🟢 Extras</button>
+  </div>
+  <div class="filters" id="viewFilters">
+    <button class="chip active" data-view="upcoming">Próximos</button>
+    <button class="chip" data-view="all">Todos</button>
+    <button class="chip" data-view="past">Pasados</button>
+  </div>
+  <button class="toggle-classes" id="toggleClasses" title="Mostrar u ocultar las clases regulares">
+    <span class="tc-track"></span> Ocultar clases
+  </button>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Buscar… (sin tildes funciona igual)" />
+    <kbd>/</kbd>
+  </div>
+</section>
+
+<div class="timeline-wrap" id="timelineWrap">
+  <div class="timeline-axis"></div>
+  <div id="timeline"></div>
+</div>
+
+<div class="cal-wrap" id="calWrap" style="display:none">
+  <div class="cal-head">
+    <div class="cal-title" id="calTitle">—</div>
+    <div class="cal-nav">
+      <button class="today-btn" id="calToday">Hoy</button>
+      <button id="calPrev" aria-label="Mes anterior">‹</button>
+      <button id="calNext" aria-label="Mes siguiente">›</button>
+    </div>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-legend">
+    <span><i style="background:var(--c-clase-dot)"></i>Clase</span>
+    <span><i style="background:var(--c-parcial-dot)"></i>Parcial</span>
+    <span><i style="background:var(--c-final-dot)"></i>Final</span>
+    <span><i style="background:var(--c-entrega-dot)"></i>Entrega</span>
+    <span><i style="background:var(--c-extra-dot)"></i>Extra</span>
+    <span><i style="background:var(--c-recu-dot)"></i>Recuperatorio</span>
+  </div>
+  <div id="calDetail"></div>
+</div>
+
+<footer>
+  <div>Sincronizado con tu Google Calendar · Estados guardados en este dispositivo</div>
+  <div style="display:flex;gap:8px">
+    <button onclick="resetDone()">Reiniciar completados</button>
+    <button onclick="exportStatus()">Exportar estado</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Guardado ✓</div>
+
+<script>
+  const DATA = [
+    { date: "2026-03-09T18:30", end: "2026-03-09T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-10T14:00", end: "2026-03-10T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-11T18:30", end: "2026-03-11T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-03-12T18:30", end: "2026-03-12T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-03-13T14:00", end: "2026-03-13T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-16T18:30", end: "2026-03-16T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-17T14:00", end: "2026-03-17T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-18T18:30", end: "2026-03-18T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-03-19T18:30", end: "2026-03-19T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-03-20T14:00", end: "2026-03-20T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-23T18:30", end: "2026-03-23T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-25T18:30", end: "2026-03-25T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-03-26T18:30", end: "2026-03-26T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-03-27T14:00", end: "2026-03-27T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-03-31T14:00", end: "2026-03-31T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-04-01T18:30", end: "2026-04-01T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-04-06T18:30", end: "2026-04-06T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-04-07T14:00", end: "2026-04-07T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-04-08T18:30", end: "2026-04-08T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-04-09T18:30", end: "2026-04-09T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-04-10T14:00", end: "2026-04-10T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-04-15T18:30", end: "2026-04-15T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-04-16T18:30", end: "2026-04-16T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-04-20T18:30", end: "2026-04-20T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-04-21T14:00", end: "2026-04-21T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-04-22T18:30", end: "2026-04-22T22:00", subj: "Matemática Empresarial II", title: "1er Parcial", cat: "PARCIAL", loc: "UADE · Lima 757" },
+    { date: "2026-04-23T18:30", end: "2026-04-23T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-04-24T14:00", end: "2026-04-24T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-04-26T23:59", end: "2026-04-26T23:59", subj: "Historia Económica Mundial", title: "Historia Económica - Actividad Obligatoria #2", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-04-26T23:59", end: "2026-04-26T23:59", subj: "Contabilidad Gerencial", title: "Contabilidad Gerencial - TPO Grupal 1ª parte", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-04-29T18:30", end: "2026-04-29T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-04-30T18:30", end: "2026-04-30T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "1er Parcial", cat: "PARCIAL", loc: "UADE · Lima 757" },
+    { date: "2026-05-04T18:30", end: "2026-05-04T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-05-05T14:00", end: "2026-05-05T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-05-06T18:30", end: "2026-05-06T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-07T18:30", end: "2026-05-07T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-08T14:00", end: "2026-05-08T14:00", subj: "Estadística Empresarial II", title: "Estadística II - Act. Obligatoria Grupal #1", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-05-08T14:00", end: "2026-05-08T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-05-09T09:00", end: "2026-05-09T13:00", subj: "Matemática Empresarial II", title: "Clase Extra", cat: "EXTRA", loc: "Virtual" },
+    { date: "2026-05-09T11:00", end: "2026-05-09T13:00", subj: "Historia Económica Mundial", title: "Parcial", cat: "PARCIAL", loc: "UADE · Lima 757" },
+    { date: "2026-05-10T23:59", end: "2026-05-10T23:59", subj: "Contabilidad Gerencial", title: "Contabilidad Gerencial - TPO Grupal 2ª parte", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-05-13T18:30", end: "2026-05-13T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-14T18:30", end: "2026-05-14T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-16T09:00", end: "2026-05-16T11:30", subj: "Contabilidad Gerencial", title: "Parcial", cat: "PARCIAL", loc: "UADE · Lima 757" },
+    { date: "2026-05-18T18:30", end: "2026-05-18T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-05-19T14:00", end: "2026-05-19T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-05-20T18:30", end: "2026-05-20T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-21T18:30", end: "2026-05-21T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-22T14:00", end: "2026-05-22T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-05-27T18:30", end: "2026-05-27T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-28T18:30", end: "2026-05-28T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-05-29T14:00", end: "2026-05-29T14:00", subj: "Estadística Empresarial II", title: "Estadística II - Act. Obligatoria Grupal #2", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-05-30T09:00", end: "2026-05-30T13:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase Extra", cat: "EXTRA", loc: "Virtual" },
+    { date: "2026-06-01T18:30", end: "2026-06-01T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-06-02T14:00", end: "2026-06-02T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-06-03T18:30", end: "2026-06-03T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-06-04T18:30", end: "2026-06-04T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-06-05T14:00", end: "2026-06-05T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-06-07T23:59", end: "2026-06-07T23:59", subj: "Historia Económica Mundial", title: "Historia Económica - Actividad Obligatoria #3 (Foro Bretton Woods)", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-06-07T23:59", end: "2026-06-07T23:59", subj: "Contabilidad Gerencial", title: "Contabilidad Gerencial - TPO Grupal 3ª parte (FINAL)", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-06-08T18:30", end: "2026-06-08T22:00", subj: "Historia Económica Mundial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-06-10T18:30", end: "2026-06-10T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-06-11T18:30", end: "2026-06-11T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-06-13T09:00", end: "2026-06-13T11:30", subj: "Estadística Empresarial II", title: "Parcial", cat: "PARCIAL", loc: "UADE · Lima 757" },
+    { date: "2026-06-16T14:00", end: "2026-06-16T18:00", subj: "Contabilidad Gerencial", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-06-17T18:30", end: "2026-06-17T22:00", subj: "Matemática Empresarial II", title: "Clase", cat: "CLASE", loc: "UADE · Lima 757" },
+    { date: "2026-06-18T18:30", end: "2026-06-18T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "2do Parcial", cat: "PARCIAL", loc: "UADE · Lima 757" },
+    { date: "2026-06-19T14:00", end: "2026-06-19T18:00", subj: "Estadística Empresarial II", title: "Clase", cat: "CLASE", loc: "Virtual" },
+    { date: "2026-06-24T18:30", end: "2026-06-24T22:00", subj: "Matemática Empresarial II", title: "2do Parcial", cat: "PARCIAL", loc: "UADE · Lima 757" },
+    { date: "2026-06-25T18:00", end: "2026-06-25T18:00", subj: "Estadística Empresarial II", title: "Estadística II - Act. Obligatoria Individual #3", cat: "ENTREGA", loc: "Campus Virtual UADE" },
+    { date: "2026-06-25T18:30", end: "2026-06-25T22:00", subj: "Obligaciones, Contratos y Sociedades", title: "Última clase", cat: "CLASE", loc: "UADE · Lima 757", "last": true },
+    { date: "2026-06-27T09:00", end: "2026-06-27T11:30", subj: "Historia Económica Mundial", title: "Final Adelantado", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-06-29T18:30", end: "2026-06-29T22:00", subj: "Historia Económica Mundial", title: "Última clase", cat: "CLASE", loc: "Virtual", "last": true },
+    { date: "2026-06-30T14:00", end: "2026-06-30T18:00", subj: "Contabilidad Gerencial", title: "Última clase", cat: "CLASE", loc: "Virtual", "last": true },
+    { date: "2026-07-01T18:30", end: "2026-07-01T22:00", subj: "Matemática Empresarial II", title: "Última clase", cat: "CLASE", loc: "UADE · Lima 757", "last": true },
+    { date: "2026-07-02T18:30", end: "2026-07-02T21:00", subj: "Obligaciones, Contratos y Sociedades", title: "Final Adelantado", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-07-03T14:00", end: "2026-07-03T18:00", subj: "Estadística Empresarial II", title: "Última clase", cat: "CLASE", loc: "Virtual", "last": true },
+    { date: "2026-07-07T14:00", end: "2026-07-07T16:30", subj: "Contabilidad Gerencial", title: "Recuperatorio", cat: "RECU", loc: "UADE · Lima 757" },
+    { date: "2026-07-08T18:30", end: "2026-07-08T21:00", subj: "Matemática Empresarial II", title: "Final Adelantado", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-07-11T09:00", end: "2026-07-11T11:30", subj: "Estadística Empresarial II", title: "Final Adelantado", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-07-14T09:00", end: "2026-07-14T11:30", subj: "Contabilidad Gerencial", title: "Final Regular", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-07-15T18:30", end: "2026-07-15T21:00", subj: "Matemática Empresarial II", title: "Final Regular", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-07-20T18:30", end: "2026-07-20T21:00", subj: "Historia Económica Mundial", title: "Final Regular", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-07-23T18:30", end: "2026-07-23T21:00", subj: "Obligaciones, Contratos y Sociedades", title: "Final Regular", cat: "FINAL", loc: "UADE · Lima 757" },
+    { date: "2026-07-24T14:00", end: "2026-07-24T16:30", subj: "Estadística Empresarial II", title: "Final Regular", cat: "FINAL", loc: "UADE · Lima 757" },
+  ];
+  DATA.forEach(e => { e.id = e.date + "|" + e.title + "|" + e.subj; });
+
+  const SUBJ_META = {
+    "Matemática Empresarial II":            { short: "Matemática",    color: "#ff8a4c" },
+    "Obligaciones, Contratos y Sociedades": { short: "Obligaciones",  color: "#b681ff" },
+    "Contabilidad Gerencial":               { short: "Contabilidad",  color: "#4cd17e" },
+    "Historia Económica Mundial":           { short: "Historia Econ.",color: "#5b9dff" },
+    "Estadística Empresarial II":           { short: "Estadística",   color: "#ff7a5c" },
+  };
+
+  const CAT_LABEL = { PARCIAL:"Parcial", FINAL:"Final", ENTREGA:"Entrega", EXTRA:"Extra", RECU:"Recuperatorio", CLASE:"Clase" };
+
+  const CUATRI_START  = new Date("2026-03-09T00:00:00-03:00");
+  const CUATRI_END    = new Date("2026-07-24T23:59:00-03:00");
+  const CURSADA_START = new Date("2026-03-09T00:00:00-03:00");
+  const CURSADA_END   = new Date("2026-07-03T18:00:00-03:00");
+
+  const STORAGE_KEY = "uade2026_done_v1";
+  const HIDE_KEY = "uade2026_hideClasses_v1";
+  let doneSet = new Set();
+  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) doneSet = new Set(JSON.parse(raw)); } catch(e) {}
+
+  const state = {
+    catFilter: "ALL", view: "upcoming", search: "", subject: "ALL", hideClasses: false,
+    mainView: "timeline",
+    calYear: (new Date()).getFullYear(), calMonth: (new Date()).getMonth(),
+    selectedDay: null,
+  };
+
+  const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  const DIAS_SHORT = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const DIAS_FULL = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  const DOW_MON = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+
+  function normalize(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function parseDate(str) { return new Date(str + ":00"); }
+  function daysBetween(a, b) {
+    const da = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+    const db = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((db - da) / (1000*60*60*24));
+  }
+  function formatTime(d) { return d.toTimeString().slice(0,5); }
+  function countdownText(days) {
+    if (days < 0) return `Hace ${Math.abs(days)} día${Math.abs(days)===1?"":"s"}`;
+    if (days === 0) return "HOY";
+    if (days === 1) return "Mañana";
+    if (days < 7) return `En ${days} días`;
+    if (days < 14) return `En 1 semana`;
+    if (days < 30) return `En ${Math.floor(days/7)} semanas`;
+    return `En ${days} días`;
+  }
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+  function saveDone() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); }
+
+  function catMatches(filter, cat) {
+    if (filter === "ALL") return true;
+    if (filter === "PARCIAL") return cat === "PARCIAL" || cat === "RECU";
+    return cat === filter;
+  }
+  function isKey(e) { return e.cat !== "CLASE"; }
+  function countRemainingFinals(list) {
+    const s = new Set();
+    for (const e of list) { if (e.cat !== "FINAL" || e.isPast || e.isDone) continue; s.add(e.subj); }
+    return s.size;
+  }
+  function enrich() {
+    const now = new Date();
+    return DATA.map(e => {
+      const d = parseDate(e.date);
+      return { ...e, dateObj: d, daysDiff: daysBetween(now, d), isPast: daysBetween(now, d) < 0, isDone: doneSet.has(e.id) };
+    }).sort((a,b) => a.dateObj - b.dateObj);
+  }
+
+  function renderSubjectTabs(enriched) {
+    const container = document.getElementById("subjectTabs");
+    container.innerHTML = "";
+    const allBtn = document.createElement("button");
+    allBtn.className = "subject-tab" + (state.subject === "ALL" ? " active" : "");
+    const nonFinals = enriched.filter(e => isKey(e) && e.cat !== "FINAL" && !e.isPast && !e.isDone).length;
+    const totalPending = nonFinals + countRemainingFinals(enriched);
+    allBtn.innerHTML = `<span style="font-size:16px">◆</span> Todas <span class="count-pill">${totalPending}</span>`;
+    allBtn.onclick = () => { state.subject = "ALL"; render(); };
+    container.appendChild(allBtn);
+    [...new Set(DATA.map(e => e.subj))].sort().forEach(subj => {
+      const subjEvents = enriched.filter(e => e.subj === subj);
+      const pendingNonFinal = subjEvents.filter(e => isKey(e) && e.cat !== "FINAL" && !e.isPast && !e.isDone).length;
+      const hasPendingFinal = subjEvents.some(e => e.cat === "FINAL" && !e.isPast && !e.isDone);
+      const pending = pendingNonFinal + (hasPendingFinal ? 1 : 0);
+      const meta = SUBJ_META[subj] || { short: subj, color: "#888" };
+      const btn = document.createElement("button");
+      btn.className = "subject-tab" + (state.subject === subj ? " active" : "");
+      btn.innerHTML = `<span class="dot" style="background:${meta.color};color:${meta.color}"></span>${meta.short} <span class="count-pill">${pending}</span>`;
+      btn.onclick = () => { state.subject = subj; render(); };
+      container.appendChild(btn);
+    });
+  }
+
+  function render() {
+    const now = new Date();
+    document.getElementById("todayDate").textContent =
+      `${DIAS_FULL[now.getDay()]} ${now.getDate()} ${MESES[now.getMonth()].toLowerCase()}`;
+    const enriched = enrich();
+    renderSubjectTabs(enriched);
+    const isSubjectView = state.subject !== "ALL";
+    const isCal = state.mainView === "calendar";
+    document.getElementById("hero").style.display = (!isSubjectView && !isCal) ? "block" : "none";
+    document.getElementById("cursadaCard").style.display = (!isSubjectView && !isCal) ? "block" : "none";
+    document.getElementById("statsGlobal").style.display = (!isSubjectView && !isCal) ? "grid" : "none";
+    document.getElementById("subjectHeader").style.display = (isSubjectView && !isCal) ? "flex" : "none";
+    document.getElementById("viewFilters").style.display = isCal ? "none" : "flex";
+    document.getElementById("timelineWrap").style.display = isCal ? "none" : "block";
+    document.getElementById("calWrap").style.display = isCal ? "block" : "none";
+    if (!isCal) {
+      if (isSubjectView) renderSubjectHeader(enriched);
+      else { renderHero(enriched.filter(e => !e.isPast && !e.isDone)[0]); renderStats(enriched, now); renderCursada(enriched, now); }
+    }
+    let list = enriched;
+    if (isSubjectView) list = list.filter(e => e.subj === state.subject);
+    list = list.filter(e => catMatches(state.catFilter, e.cat));
+    if (state.hideClasses) list = list.filter(e => e.cat !== "CLASE");
+    if (state.search) {
+      const q = normalize(state.search);
+      list = list.filter(e => normalize(e.subj).includes(q) || normalize(e.title).includes(q) || normalize(e.loc).includes(q) || normalize(CAT_LABEL[e.cat]).includes(q));
+    }
+    if (isCal) { renderCalendar(list); }
+    else {
+      let tl = list;
+      if (state.view === "upcoming") tl = tl.filter(e => !e.isPast);
+      else if (state.view === "past") tl = tl.filter(e => e.isPast);
+      renderTimeline(tl);
+    }
+  }
+
+  function renderCursada(enriched, now) {
+    const total = CURSADA_END - CURSADA_START;
+    const elapsedMs = Math.max(0, Math.min(total, now - CURSADA_START));
+    const pct = Math.round((elapsedMs / total) * 100);
+    const totalDays = Math.round(total / 86400000);
+    const elapsedDays = Math.max(0, Math.min(totalDays, daysBetween(CURSADA_START, now)));
+    const leftDays = Math.max(0, totalDays - elapsedDays);
+    const classesLeft = enriched.filter(e => e.cat === "CLASE" && !e.isPast && !e.isDone).length;
+    document.getElementById("cursadaPct").textContent = pct + "%";
+    document.getElementById("cnElapsed").textContent = elapsedDays;
+    document.getElementById("cnLeft").textContent = leftDays;
+    document.getElementById("cnClasses").textContent = classesLeft;
+    document.getElementById("cursadaRange").textContent = `9 mar → 3 jul 2026 · ${totalDays} días de cursada`;
+    document.getElementById("dayStripStart").textContent = "9 mar";
+    document.getElementById("dayStripEnd").textContent = "3 jul";
+    const r = 58, circ = 2 * Math.PI * r;
+    const ring = document.getElementById("ringFg");
+    ring.style.strokeDasharray = circ;
+    ring.style.strokeDashoffset = circ;
+    requestAnimationFrame(() => { ring.style.strokeDashoffset = circ * (1 - pct/100); });
+    const strip = document.getElementById("dayStrip");
+    const key = String(totalDays) + "|" + elapsedDays;
+    if (strip.dataset.built !== key) {
+      strip.innerHTML = "";
+      for (let i = 0; i < totalDays; i++) {
+        const t = document.createElement("div");
+        t.className = "day-tick" + (i < elapsedDays ? " elapsed" : "") + (i === elapsedDays ? " today" : "");
+        strip.appendChild(t);
+      }
+      strip.dataset.built = key;
+    }
+  }
+
+  function renderSubjectHeader(enriched) {
+    const subj = state.subject;
+    const meta = SUBJ_META[subj] || { short: subj, color: "#888" };
+    const subjEvents = enriched.filter(e => e.subj === subj);
+    const pending = subjEvents.filter(e => !e.isPast && !e.isDone);
+    const pendingNonFinal = pending.filter(e => isKey(e) && e.cat !== "FINAL");
+    const parciales = pending.filter(e => e.cat === "PARCIAL").length;
+    const entregas = pending.filter(e => e.cat === "ENTREGA").length;
+    const clases = pending.filter(e => e.cat === "CLASE").length;
+    const hasPendingFinal = pending.some(e => e.cat === "FINAL") ? 1 : 0;
+    const totalPending = pendingNonFinal.length + hasPendingFinal;
+    const nextEvent = pending[0];
+    const nextText = nextEvent ? `${countdownText(nextEvent.daysDiff).toLowerCase()} — ${nextEvent.title}` : "Sin eventos pendientes";
+    const header = document.getElementById("subjectHeader");
+    header.className = "subject-header";
+    header.style.setProperty("--subj-accent", meta.color);
+    header.innerHTML = `
+      <div>
+        <h2 style="color:${meta.color}">${subj}</h2>
+        <div class="subj-desc">Próximo: ${nextText}</div>
+      </div>
+      <div class="subj-stats">
+        <div><b>${totalPending}</b>Clave</div>
+        <div><b>${clases}</b>Clases</div>
+        <div><b>${parciales}</b>Parciales</div>
+        <div><b>${entregas}</b>Entregas</div>
+        <div><b>${hasPendingFinal}</b>Final</div>
+      </div>`;
+  }
+
+  function renderHero(next) {
+    const cd = document.getElementById("heroCountdown");
+    if (!next) {
+      document.getElementById("heroLabel").textContent = "Todo al día";
+      document.getElementById("heroEvent").textContent = "🎉 No hay eventos pendientes";
+      document.getElementById("heroMeta").innerHTML = "";
+      document.getElementById("heroDays").textContent = "—";
+      document.getElementById("heroDaysLabel").textContent = "";
+      cd.className = "countdown"; return;
+    }
+    document.getElementById("heroLabel").textContent = "Próximo evento";
+    const catColor = {
+      PARCIAL: "background:var(--c-parcial-bg);color:var(--c-parcial-ink)",
+      FINAL:   "background:var(--c-final-bg);color:var(--c-final-ink)",
+      ENTREGA: "background:var(--c-entrega-bg);color:var(--c-entrega-ink)",
+      EXTRA:   "background:var(--c-extra-bg);color:var(--c-extra-ink)",
+      RECU:    "background:var(--c-recu-bg);color:var(--c-recu-ink)",
+      CLASE:   "background:var(--c-clase-bg);color:var(--c-clase-ink)",
+    }[next.cat];
+    document.getElementById("heroEvent").innerHTML =
+      `<span class="type-chip" style="${catColor}">${CAT_LABEL[next.cat]}</span>${next.title}`;
+    const dayName = DIAS_FULL[next.dateObj.getDay()];
+    const dateStr = `${dayName} ${next.dateObj.getDate()} de ${MESES[next.dateObj.getMonth()].toLowerCase()}`;
+    const timeStr = next.cat === "ENTREGA" ? `cierre ${formatTime(next.dateObj)}` : formatTime(next.dateObj);
+    document.getElementById("heroMeta").innerHTML =
+      `<span>${next.subj}</span><span>${dateStr}</span><span>${timeStr}</span><span>${next.loc}</span>`;
+    const days = next.daysDiff;
+    const numEl = document.getElementById("heroDays"), lblEl = document.getElementById("heroDaysLabel");
+    cd.className = "countdown";
+    if (days === 0) { numEl.textContent = "HOY"; lblEl.textContent = ""; cd.classList.add("urgent"); }
+    else if (days < 0) { numEl.textContent = Math.abs(days); lblEl.textContent = `día${Math.abs(days)===1?"":"s"} atrás`; cd.classList.add("past"); }
+    else { numEl.textContent = days; lblEl.textContent = days === 1 ? "día" : "días"; if (days <= 7) cd.classList.add("urgent"); }
+  }
+
+  function renderStats(enriched, now) {
+    const upcomingActive = enriched.filter(e => !e.isPast && !e.isDone);
+    const finalsCount = countRemainingFinals(enriched);
+    const nonFinalsKey = upcomingActive.filter(e => isKey(e) && e.cat !== "FINAL").length;
+    document.getElementById("statRemaining").textContent = nonFinalsKey + finalsCount;
+    document.getElementById("statEntregas").textContent = upcomingActive.filter(e => e.cat === "ENTREGA").length;
+    document.getElementById("statParciales").textContent = upcomingActive.filter(e => e.cat === "PARCIAL").length;
+    const total = CUATRI_END - CUATRI_START;
+    const elapsed = Math.max(0, Math.min(total, now - CUATRI_START));
+    const pct = Math.round((elapsed / total) * 100);
+    document.getElementById("progressPct").textContent = pct;
+    document.getElementById("progressFill").style.width = pct + "%";
+    const daysLeft = daysBetween(now, CUATRI_END);
+    if (pct === 0) document.getElementById("progressDetail").textContent = "El cuatrimestre todavía no empezó";
+    else if (pct >= 100) document.getElementById("progressDetail").textContent = "¡Cuatrimestre terminado!";
+    else document.getElementById("progressDetail").textContent = `${daysLeft} día${daysLeft===1?"":"s"} hasta el último final (24/07)`;
+  }
+
+  function renderTimeline(list) {
+    const timeline = document.getElementById("timeline");
+    timeline.innerHTML = "";
+    if (list.length === 0) { timeline.innerHTML = '<div class="empty">Nada que mostrar por acá ✨</div>'; return; }
+    const groups = {};
+    list.forEach(e => {
+      const key = `${e.dateObj.getFullYear()}-${e.dateObj.getMonth()}`;
+      if (!groups[key]) groups[key] = { year: e.dateObj.getFullYear(), month: e.dateObj.getMonth(), items: [] };
+      groups[key].items.push(e);
+    });
+    let animIdx = 0;
+    Object.values(groups).forEach(g => {
+      const groupEl = document.createElement("div");
+      groupEl.className = "month-group";
+      const label = document.createElement("div");
+      label.className = "month-label";
+      label.innerHTML = `${MESES[g.month]} <span style="color:var(--ink-faint);font-size:18px">${g.year}</span><span class="count">${g.items.length} ${g.items.length===1?"evento":"eventos"}</span>`;
+      groupEl.appendChild(label);
+      g.items.forEach(e => {
+        const ev = document.createElement("div");
+        ev.className = "event";
+        if (e.isDone) ev.classList.add("done");
+        if (e.isPast && !e.isDone) ev.classList.add("past");
+        ev.dataset.cat = e.cat; ev.dataset.id = e.id;
+        ev.style.animationDelay = `${Math.min(animIdx * 0.025, 0.5)}s`;
+        animIdx++;
+        const dayName = DIAS_SHORT[e.dateObj.getDay()];
+        const cdClass = e.daysDiff === 0 ? "today" : e.daysDiff < 0 ? "past" : e.daysDiff <= 7 ? "urgent" : "";
+        const timeLabel = e.cat === "ENTREGA" ? `⏰ Cierre ${formatTime(e.dateObj)}` : `${formatTime(e.dateObj)} – ${formatTime(parseDate(e.end))}`;
+        ev.innerHTML = `
+          <div class="date-col"><div class="date-num">${e.dateObj.getDate()}</div><div class="date-day">${dayName}</div></div>
+          <div class="card">
+            <div class="card-header">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <button class="check-btn" title="${e.isDone ? 'Desmarcar' : 'Marcar como completado'}">✓</button>
+                <div><div class="title">${e.title}</div><div class="subject">${e.subj}</div></div>
+              </div>
+              <div class="countdown-pill ${cdClass}">${countdownText(e.daysDiff)}</div>
+            </div>
+            <div class="meta">
+              <span class="type-chip">${CAT_LABEL[e.cat]}</span>
+              <span class="time">${timeLabel}</span>
+              <span class="location">📍 ${e.loc}</span>
+            </div>
+          </div>`;
+        ev.querySelector(".check-btn").addEventListener("click", (ev2) => {
+          ev2.stopPropagation();
+          if (doneSet.has(e.id)) { doneSet.delete(e.id); toast("Desmarcado"); }
+          else { doneSet.add(e.id); toast("Completado ✓"); }
+          saveDone(); render();
+        });
+        groupEl.appendChild(ev);
+      });
+      timeline.appendChild(groupEl);
+    });
+  }
+
+  function renderCalendar(list) {
+    const y = state.calYear, m = state.calMonth;
+    document.getElementById("calTitle").textContent = `${MESES[m]} ${y}`;
+    const byDay = {};
+    list.forEach(e => {
+      if (e.dateObj.getFullYear() === y && e.dateObj.getMonth() === m) {
+        const d = e.dateObj.getDate();
+        (byDay[d] = byDay[d] || []).push(e);
+      }
+    });
+    const grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+    DOW_MON.forEach(d => { const h = document.createElement("div"); h.className = "cal-dow"; h.textContent = d; grid.appendChild(h); });
+    const first = new Date(y, m, 1);
+    let startDow = (first.getDay() + 6) % 7;
+    const daysInMonth = new Date(y, m+1, 0).getDate();
+    const daysPrev = new Date(y, m, 0).getDate();
+    const now = new Date();
+    const cells = [];
+    for (let i = 0; i < startDow; i++) cells.push({ day: daysPrev - startDow + 1 + i, outside: true });
+    for (let d = 1; d <= daysInMonth; d++) cells.push({ day: d, outside: false });
+    let tail = 1;
+    while (cells.length % 7 !== 0) cells.push({ day: tail++, outside: true });
+    let idx = 0;
+    cells.forEach(c => {
+      const cell = document.createElement("div");
+      cell.className = "cal-cell" + (c.outside ? " outside" : "");
+      cell.style.animationDelay = `${Math.min(idx*0.012, 0.3)}s`; idx++;
+      const isToday = !c.outside && now.getFullYear()===y && now.getMonth()===m && now.getDate()===c.day;
+      if (isToday) cell.classList.add("today");
+      if (!c.outside && state.selectedDay === c.day) cell.classList.add("has-sel");
+      let html = `<div class="cal-date">${c.day}</div>`;
+      const evs = c.outside ? [] : (byDay[c.day] || []);
+      if (evs.length) {
+        html += `<div class="cal-evs">`;
+        evs.slice(0,3).forEach(e => {
+          const label = (e.title === 'Clase' || e.title === 'Última clase') ? (SUBJ_META[e.subj]?.short || e.subj) : e.title;
+          html += `<div class="cal-ev ${e.cat}${e.isDone?' done':''}" title="${e.subj} · ${e.title}">${label}</div>`;
+        });
+        if (evs.length > 3) html += `<div class="cal-more">+${evs.length-3} más</div>`;
+        html += `</div>`;
+        html += `<div class="cal-dot-row">` + evs.slice(0,6).map(e=>`<span class="cal-dot ${e.cat}"></span>`).join("") + `</div>`;
+      }
+      cell.innerHTML = html;
+      if (!c.outside) {
+        cell.addEventListener("click", () => { state.selectedDay = (evs.length && state.selectedDay !== c.day) ? c.day : null; render(); });
+      }
+      grid.appendChild(cell);
+    });
+    const detail = document.getElementById("calDetail");
+    if (state.selectedDay && byDay[state.selectedDay]) {
+      const evs = byDay[state.selectedDay].slice().sort((a,b)=>a.dateObj-b.dateObj);
+      const dObj = new Date(y, m, state.selectedDay);
+      let h = `<div class="cal-detail"><h4>${DIAS_FULL[dObj.getDay()]} ${state.selectedDay} de ${MESES[m].toLowerCase()}</h4>`;
+      evs.forEach(e => {
+        const cc = { PARCIAL:"--c-parcial", FINAL:"--c-final", ENTREGA:"--c-entrega", EXTRA:"--c-extra", RECU:"--c-recu", CLASE:"--c-clase" }[e.cat];
+        const tt = formatTime(e.dateObj);
+        h += `<div class="cd-ev">
+          <div class="cd-time">${tt}</div>
+          <div class="cd-body"><div class="cd-title"${e.isDone?' style="text-decoration:line-through;opacity:.6"':''}>${e.title}</div><div class="cd-sub">${e.subj} · 📍 ${e.loc}</div></div>
+          <div class="cd-chip" style="background:var(${cc}-bg);color:var(${cc}-ink)">${CAT_LABEL[e.cat]}</div>
+        </div>`;
+      });
+      h += `</div>`;
+      detail.innerHTML = h;
+    } else { detail.innerHTML = ""; }
+  }
+
+  document.querySelectorAll("#viewSwitch button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#viewSwitch button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.mainView = btn.dataset.main; state.selectedDay = null; render();
+    });
+  });
+  document.querySelectorAll("#catFilters .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#catFilters .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); state.catFilter = btn.dataset.filter;
+      if (btn.dataset.filter === "CLASE" && state.hideClasses) setHideClasses(false);
+      render();
+    });
+  });
+
+  const toggleClassesBtn = document.getElementById("toggleClasses");
+  function setHideClasses(v) {
+    state.hideClasses = v;
+    toggleClassesBtn.classList.toggle("on", v);
+    toggleClassesBtn.lastChild.textContent = v ? " Mostrar clases" : " Ocultar clases";
+    try { localStorage.setItem(HIDE_KEY, v ? "1" : "0"); } catch(e) {}
+  }
+  toggleClassesBtn.addEventListener("click", () => {
+    const v = !state.hideClasses;
+    // si activo ocultar mientras el filtro es "Clases", paso a "Todos"
+    if (v && state.catFilter === "CLASE") {
+      state.catFilter = "ALL";
+      document.querySelectorAll("#catFilters .chip").forEach(b => b.classList.toggle("active", b.dataset.filter === "ALL"));
+    }
+    setHideClasses(v); render();
+  });
+  try { if (localStorage.getItem(HIDE_KEY) === "1") setHideClasses(true); } catch(e) {}
+  document.querySelectorAll("#viewFilters .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#viewFilters .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active"); state.view = btn.dataset.view; render();
+    });
+  });
+  document.getElementById("calPrev").addEventListener("click", () => { state.calMonth--; if (state.calMonth<0){state.calMonth=11;state.calYear--;} state.selectedDay=null; render(); });
+  document.getElementById("calNext").addEventListener("click", () => { state.calMonth++; if (state.calMonth>11){state.calMonth=0;state.calYear++;} state.selectedDay=null; render(); });
+  document.getElementById("calToday").addEventListener("click", () => { const n=new Date(); state.calYear=n.getFullYear(); state.calMonth=n.getMonth(); state.selectedDay=n.getDate(); render(); });
+
+  const searchEl = document.getElementById("searchInput");
+  searchEl.addEventListener("input", (e) => { state.search = e.target.value; render(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== searchEl) { e.preventDefault(); searchEl.focus(); }
+    else if (e.key === "Escape" && document.activeElement === searchEl) { searchEl.value = ""; state.search = ""; searchEl.blur(); render(); }
+  });
+
+  function resetDone() {
+    if (confirm("¿Reiniciar el estado de completado de todos los eventos?")) { doneSet.clear(); saveDone(); render(); toast("Reiniciado"); }
+  }
+  function exportStatus() {
+    const now = new Date();
+    const upcoming = DATA.map(e => ({ ...e, dateObj: parseDate(e.date) }))
+      .filter(e => e.dateObj >= now && !doneSet.has(e.id) && e.cat !== "CLASE")
+      .sort((a,b) => a.dateObj - b.dateObj);
+    const lines = [`📅 PENDIENTES (clave) al ${now.toLocaleDateString("es-AR")}`, ""];
+    upcoming.forEach(e => {
+      const d = e.dateObj;
+      lines.push(`• ${DIAS_SHORT[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")} ${formatTime(d)} — [${CAT_LABEL[e.cat]}] ${e.subj} · ${e.title}`);
+    });
+    const text = lines.join("\n");
+    navigator.clipboard.writeText(text).then(() => toast("Copiado al portapapeles ✓")).catch(() => alert(text));
+  }
+  window.resetDone = resetDone; window.exportStatus = exportStatus;
+
+  render();
+  setInterval(render, 60000);
+</script>
+</body>
+</html>
